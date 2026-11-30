@@ -1,2 +1,2 @@
-95f64808b4c1eaf5f0fe1e798eb2db9a9a8f8e6a58c5b5fa3ea929b03a9ab112 *CRC3D3.VoiceBankFix.dll
+0c197abe0193c7cdc3d6f7eb0e3770628098691a542c598ca6310246c19ac2a6 *CRC3D3.VoiceBankFix.dll
 e33eb6d3e10c83ededbab8e4d28e702b5a0383cd30ef0ecad19e7eef08798922 *CRC3D3.HalfUndressFix.dll
