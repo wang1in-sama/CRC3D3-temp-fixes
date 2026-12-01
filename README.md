@@ -90,4 +90,4 @@ Both bugs are still present in the official Ver.1.2.1 build. Once the developer 
 
 ### 说明
 
-以上两个问题在官方 Ver.1.2.0 中均仍未修复。官方修复后可自行删除这些插件。
+以上两个问题在官方 Ver.1.2.1 中均仍未修复。官方修复后可自行删除这些插件。
