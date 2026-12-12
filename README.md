@@ -1,6 +1,6 @@
 # CRC3D3 Temp Fixes
 
-Unofficial BepInEx plugins for **CRC 3D 3** that work around two bugs which are **still present in game version Ver.1.2.1** (and were already present in Ver.1.1.0).
+Unofficial BepInEx plugins for **CRC 3D 3** that work around two bugs which are **still present in game version Ver.1.4.1** (and were already present in Ver.1.1.0).
 
 - These are client-side workarounds. **No game files are modified**; removing the DLLs restores vanilla behaviour.
 - Requires **BepInEx 5.4.x (x64)**. Copy the DLLs into `CRC 3D 3/BepInEx/plugins/` and start the game.
