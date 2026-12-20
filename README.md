@@ -1,6 +1,6 @@
 # CRC3D3 Temp Fixes
 
-Unofficial BepInEx plugins for **CRC 3D 3** that work around two bugs which are **still present in game version Ver.1.4.1** (and were already present in Ver.1.1.0).
+Unofficial BepInEx plugins for **CRC 3D 3** that work around two bugs which are **still present in game version Ver.1.4.6** (and were already present in Ver.1.1.0).
 
 - These are client-side workarounds. **No game files are modified**; removing the DLLs restores vanilla behaviour.
 - Requires **BepInEx 5.4.x (x64)**. Copy the DLLs into `CRC 3D 3/BepInEx/plugins/` and start the game.
@@ -10,7 +10,7 @@ Unofficial BepInEx plugins for **CRC 3D 3** that work around two bugs which are 
 | File | Version | Fixes |
 |---|---|---|
 | `CRC3D3.VoiceBankFix.dll` | 1.4.0 | Corrupted response-voice bank in one action loop (C03 personality) |
-| `CRC3D3.HalfUndressFix.dll` | 1.0.0 | "Half undress" button ignores swimsuit / slip slots |
+| `CRC3D3.HalfUndressFix.dll` | 1.1.0 | "Half undress" button ignores swimsuit / slip slots and pants-shift (swimsuit bottom / pants) |
 
 Checksums: [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
@@ -30,15 +30,15 @@ Config: `BepInEx/config/crc3d3.voicebankfix.cfg` — `Enabled`, `VerboseLog`.
 
 ### CRC3D3.HalfUndressFix
 
-**Problem.** In the night-mode undressing panel, the "half undress" button (`UndressPanelController.OnUnbuttonedButtonClick`) only processes a hard-coded slot list: `wear, onepiece, outerwear, skirt, bra, panz`. Clothing that uses the `mizugi` (one-piece swimsuit), `mizugi_top` (swimsuit top) or `slip` slots is therefore never half-undressed — the button appears to do nothing for those items, even though their menus do define the half-undress resource.
+**Problem.** In the night-mode undressing panel, the "half undress" button (`UndressPanelController.OnUnbuttonedButtonClick`) only processes a hard-coded slot list (`wear, onepiece, outerwear, skirt, bra, panz`) and only applies the `はだけ` (hadake) resource. Clothing that uses the `mizugi` (one-piece swimsuit), `mizugi_top` (swimsuit top) or `slip` slots is therefore never half-undressed — the button appears to do nothing for those items, even though their menus do define the half-undress resource. In addition, `mizugi_buttom` (swimsuit bottom) and `panz` (pants) items define the `パンツずらし` (pants-shift) resource instead of `はだけ`, so the button has no effect on them either.
 
-**Fix.** The plugin extends the slot set to `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt, panz`, keeps the original toggle behaviour (click again to restore), and refreshes the maid model and the button state afterwards.
+**Fix.** The plugin handles `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt` with `はだけ`, and `panz` plus `mizugi_buttom` with `パンツずらし` (falling back to `はだけ` if an item only defines that). It keeps the original toggle behaviour (click again to restore) and refreshes the maid model and the button state afterwards.
 
 Config: `BepInEx/config/crc3d3.halfundressfix.cfg` — `Enabled`, `VerboseLog`.
 
 ### Notes
 
-Both bugs are still present in the official Ver.1.2.1 build. Once the developer fixes them upstream, these plugins can simply be deleted.
+Both bugs are still present in the official Ver.1.4.6 build. Once the developer fixes them upstream, these plugins can simply be deleted.
 
 ---
 
@@ -56,15 +56,15 @@ Both bugs are still present in the official Ver.1.2.1 build. Once the developer 
 
 ### CRC3D3.HalfUndressFix
 
-**症状.** 夜伽モードの脱衣パネルで「半脱」ボタン(`UndressPanelController.OnUnbuttonedButtonClick`)が処理するスロットが `wear, onepiece, outerwear, skirt, bra, panz` に固定されています。そのため `mizugi`(ワンピース水着)、`mizugi_top`(水着上)、`slip`(スリップ)を使う衣装は半脱状態にならず、ボタンを押しても反応しないように見えます(各メニュー側には半脱リソースが定義されています)。
+**症状.** 夜伽モードの脱衣パネルで「半脱」ボタン(`UndressPanelController.OnUnbuttonedButtonClick`)が処理するスロットが `wear, onepiece, outerwear, skirt, bra, panz` に固定され、しかも `はだけ` リソースしか適用されません。そのため `mizugi`(ワンピース水着)、`mizugi_top`(水着上)、`slip`(スリップ)を使う衣装は半脱状態にならず、ボタンを押しても反応しないように見えます(各メニュー側には半脱リソースが定義されています)。さらに、`mizugi_buttom`(水着下)と `panz`(パンツ)の衣装は `はだけ` ではなく `パンツずらし` リソースを定義しているため、こちらもボタンの効果がありません。
 
-**修正内容.** 対象スロットを `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt, panz` に拡張し、元のトグル動作(再クリックで復帰)を維持したうえで、モデルとボタン表示を更新します。
+**修正内容.** `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt` は `はだけ`、`panz` と `mizugi_buttom` は `パンツずらし` で処理します(`はだけ` しか定義していない衣装は `はだけ` にフォールバック)。元のトグル動作(再クリックで復帰)を維持したうえで、モデルとボタン表示を更新します。
 
 設定: `BepInEx/config/crc3d3.halfundressfix.cfg` — `Enabled`、`VerboseLog`。
 
 ### 補足
 
-いずれの不具合も、公式の Ver.1.2.1 時点で未修正です。開発元が修正した後は、これらのプラグインは削除して構いません。
+いずれの不具合も、公式の Ver.1.4.6 時点で未修正です。開発元が修正した後は、これらのプラグインは削除して構いません。
 
 ---
 
@@ -82,12 +82,12 @@ Both bugs are still present in the official Ver.1.2.1 build. Once the developer 
 
 ### CRC3D3.HalfUndressFix
 
-**问题.** 夜伽模式的脱衣面板中，「半脱」按钮（`UndressPanelController.OnUnbuttonedButtonClick`）只处理一份写死的槽位列表：`wear, onepiece, outerwear, skirt, bra, panz`。因此使用 `mizugi`（连体泳衣）、`mizugi_top`（泳衣上装）、`slip`（衬裙）槽位的衣装无法进入半脱状态，按钮看上去没有反应（这些衣装的菜单本身是定义了半脱资源的）。
+**问题.** 夜伽模式的脱衣面板中，「半脱」按钮（`UndressPanelController.OnUnbuttonedButtonClick`）只处理一份写死的槽位列表（`wear, onepiece, outerwear, skirt, bra, panz`），而且只应用 `はだけ` 资源。因此使用 `mizugi`（连体泳衣）、`mizugi_top`（泳衣上装）、`slip`（衬裙）槽位的衣装无法进入半脱状态，按钮看上去没有反应（这些衣装的菜单本身是定义了半脱资源的）。此外，`mizugi_buttom`（水着下，泳衣下装）与 `panz`（パンツ，内裤）衣装定义的是 `パンツずらし`（内裤拨开）资源而不是 `はだけ`，同样不会响应原版按钮。
 
-**修复内容.** 把槽位集合扩展为 `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt, panz`，保留原有的切换语义（再次点击恢复），并在处理后刷新模型与按钮状态。
+**修复内容.** `wear, onepiece, outerwear, mizugi_top, mizugi, bra, slip, skirt` 使用 `はだけ`，`panz` 与 `mizugi_buttom` 使用 `パンツずらし`（若衣装只定义了 `はだけ` 则退回 `はだけ`）。保留原有的切换语义（再次点击恢复），并在处理后刷新模型与按钮状态。
 
 配置：`BepInEx/config/crc3d3.halfundressfix.cfg` — `Enabled`、`VerboseLog`。
 
 ### 说明
 
-以上两个问题在官方 Ver.1.2.1 中均仍未修复。官方修复后可自行删除这些插件。
+以上两个问题在官方 Ver.1.4.6 中均仍未修复。官方修复后可自行删除这些插件。
